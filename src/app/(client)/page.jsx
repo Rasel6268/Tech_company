@@ -1,19 +1,23 @@
-import ClientSuccessStories from "@/components/ClientSuccessStories";
 import HeroSection from "@/components/HeroSection";
-import RecentProjects from "@/components/RecentProjects";
+import ServicesGrid from "@/components/ServicesGrid";
 import WeWorkWith from "@/components/WeWorkWith";
+import RecentProjects from "@/components/RecentProjects";
+import ProjectEstimator from "@/components/ProjectEstimator";
 import WhoWeAre from "@/components/WhoWeAre";
-
+import ClientSuccessStories from "@/components/ClientSuccessStories";
+import FloatingCTA from "@/components/Shared/FloatingCTA";
 
 export default function Home() {
   return (
-    <div className="font-sans">
+    <main className="font-sans bg-slate-50 dark:bg-gray-950 text-slate-900 dark:text-white min-h-screen transition-colors duration-300">
       <HeroSection />
-     <ClientSuccessStories/>
-     <RecentProjects/>
-     <WhoWeAre/>
-     <WeWorkWith/>
-    </div>
-  )
-    
+      <ServicesGrid />
+      <WeWorkWith />
+      <RecentProjects />
+      <ProjectEstimator />
+      <WhoWeAre />
+      <ClientSuccessStories />
+      <FloatingCTA />
+    </main>
+  );
 }

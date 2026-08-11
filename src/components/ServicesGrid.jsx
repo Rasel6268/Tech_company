@@ -1,81 +1,118 @@
+"use client";
+import React from "react";
+import Link from "next/link";
+import { ArrowRight, Code, Smartphone, Bot, Cloud, Palette, Cpu, Sparkles } from "lucide-react";
+
 const ServicesGrid = () => {
   const services = [
     {
-      title: "Web Development",
-      description: "Custom web applications built with modern frameworks and scalable architectures.",
-      icon: "🌐",
-      features: ["React/Next.js", "Node.js/Express", "Responsive Design", "Performance Optimization"],
-      color: "from-cyan-600 to-blue-600",
+      title: "Custom Web Applications",
+      description: "High-speed, scalable web platforms built using modern React, Next.js, and cloud microservices.",
+      icon: <Code className="w-7 h-7 text-cyan-400" />,
+      features: ["Next.js & React 19", "Node.js & GraphQL", "Serverless API Design", "Sub-second Page Speeds"],
+      color: "from-cyan-500/20 to-blue-600/20",
+      borderColor: "group-hover:border-cyan-500/50",
     },
     {
-      title: "Mobile Apps",
-      description: "Cross-platform mobile applications for iOS and Android.",
-      icon: "📱",
-      features: ["React Native", "Flutter", "Native iOS/Android", "App Store Deployment"],
-      color: "from-purple-600 to-pink-600",
+      title: "Mobile App Engineering",
+      description: "Native and cross-platform mobile apps delivering smooth 60fps UX across iOS and Android.",
+      icon: <Smartphone className="w-7 h-7 text-purple-400" />,
+      features: ["React Native & Flutter", "Biometric Authentication", "Offline Synchronization", "App Store Publishing"],
+      color: "from-purple-500/20 to-pink-600/20",
+      borderColor: "group-hover:border-purple-500/50",
     },
     {
-      title: "AI/ML Solutions",
-      description: "Intelligent systems powered by machine learning and artificial intelligence.",
-      icon: "🤖",
-      features: ["Machine Learning", "Computer Vision", "NLP", "Predictive Analytics"],
-      color: "from-green-600 to-emerald-600",
+      title: "AI & Machine Learning",
+      description: "Custom AI agents, LLM integrations, predictive analytics, and automated workflow intelligence.",
+      icon: <Bot className="w-7 h-7 text-emerald-400" />,
+      features: ["LLM & OpenAI Fine-tuning", "RAG & Vector Databases", "Computer Vision", "Process Automation"],
+      color: "from-emerald-500/20 to-teal-600/20",
+      borderColor: "group-hover:border-emerald-500/50",
     },
     {
-      title: "Cloud Services",
-      description: "Scalable cloud infrastructure and DevOps solutions.",
-      icon: "☁️",
-      features: ["AWS/Azure/GCP", "Microservices", "Containerization", "CI/CD Pipelines"],
-      color: "from-orange-600 to-red-600",
+      title: "Cloud & DevOps Architecture",
+      description: "Resilient cloud infrastructure setup, Kubernetes orchestration, and automated CI/CD pipelines.",
+      icon: <Cloud className="w-7 h-7 text-amber-400" />,
+      features: ["AWS, Azure & GCP", "Docker & Kubernetes", "Infrastructure as Code", "Zero-Downtime Deploys"],
+      color: "from-amber-500/20 to-orange-600/20",
+      borderColor: "group-hover:border-amber-500/50",
     },
     {
-      title: "UI/UX Design",
-      description: "User-centered design for exceptional digital experiences.",
-      icon: "🎨",
-      features: ["User Research", "Wireframing", "Prototyping", "Design Systems"],
-      color: "from-yellow-600 to-amber-600",
+      title: "UI/UX & Product Design",
+      description: "Human-centric interface design, wireframing, interactive prototyping, and design systems.",
+      icon: <Palette className="w-7 h-7 text-pink-400" />,
+      features: ["User Journey Mapping", "Design Systems & Figma", "Interactive Prototypes", "Usability Testing"],
+      color: "from-pink-500/20 to-rose-600/20",
+      borderColor: "group-hover:border-pink-500/50",
     },
     {
       title: "Digital Transformation",
-      description: "End-to-end digital transformation for modern businesses.",
-      icon: "🚀",
-      features: ["Strategy Consulting", "Legacy Modernization", "Process Automation", "Digital Innovation"],
-      color: "from-indigo-600 to-purple-600",
+      description: "Modernize legacy software monoliths into cloud-native microservices with enhanced security.",
+      icon: <Cpu className="w-7 h-7 text-blue-400" />,
+      features: ["Monolith Migration", "API Integrations", "Security Audit & Compliance", "24/7 Operations"],
+      color: "from-blue-500/20 to-indigo-600/20",
+      borderColor: "group-hover:border-blue-500/50",
     },
   ];
 
   return (
-    <section className="py-20">
-      <div className="w-11/12 mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Our Services</h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            Comprehensive digital solutions tailored to your business needs
+    <section className="py-20 lg:py-28 bg-gray-950 border-t border-gray-900">
+      <div className="w-11/12 max-w-7xl mx-auto px-4">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 bg-cyan-500/10 border border-cyan-500/20 rounded-full mb-4">
+            <Sparkles className="w-4 h-4 text-cyan-400" />
+            <span className="text-cyan-400 font-semibold tracking-wider text-xs uppercase">
+              Core Capabilities
+            </span>
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-white mb-6">
+            Engineering Solutions Designed For <span className="text-gradient">Scale</span>
+          </h2>
+          <p className="text-gray-400 max-w-2xl mx-auto text-base sm:text-lg leading-relaxed">
+            From technical strategy to full-stack execution, QuisitiveTech builds robust digital products tailored to your goals.
           </p>
         </div>
 
+        {/* Services Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service, index) => (
-            <div key={index} className="bg-gray-900/50 backdrop-blur-sm rounded-xl p-6 border border-gray-700/50 hover:border-cyan-500/30 transition-all group">
-              <div className={`w-14 h-14 bg-gradient-to-br ${service.color} rounded-xl flex items-center justify-center text-2xl mb-6`}>
-                {service.icon}
+            <div
+              key={index}
+              className={`bg-gray-900/60 backdrop-blur-md rounded-2xl p-7 border border-gray-800 transition-all duration-300 group hover:-translate-y-1 shadow-xl hover:shadow-cyan-500/5 flex flex-col justify-between ${service.borderColor}`}
+            >
+              <div>
+                <div className={`w-14 h-14 bg-gradient-to-br ${service.color} border border-gray-800 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
+                  {service.icon}
+                </div>
+
+                <h3 className="text-xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors">
+                  {service.title}
+                </h3>
+                <p className="text-gray-400 text-sm mb-6 leading-relaxed">
+                  {service.description}
+                </p>
+
+                <div className="space-y-2.5 mb-8 border-t border-gray-800/80 pt-5">
+                  {service.features.map((feature, idx) => (
+                    <div key={idx} className="flex items-center text-xs text-gray-300">
+                      <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full mr-2.5 shrink-0"></span>
+                      <span>{feature}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <h3 className="text-xl font-bold text-white mb-3">{service.title}</h3>
-              <p className="text-gray-400 mb-4">{service.description}</p>
-              <div className="space-y-2">
-                {service.features.map((feature, idx) => (
-                  <div key={idx} className="flex items-center">
-                    <span className="w-2 h-2 bg-cyan-500 rounded-full mr-3"></span>
-                    <span className="text-gray-300 text-sm">{feature}</span>
-                  </div>
-                ))}
+
+              <div>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center text-xs font-semibold text-cyan-400 group-hover:text-cyan-300 transition-colors"
+                >
+                  <span>Explore Service Details</span>
+                  <ArrowRight className="w-3.5 h-3.5 ml-1.5 group-hover:translate-x-1 transition-transform" />
+                </Link>
               </div>
-              <a href="#" className="inline-flex items-center text-cyan-400 mt-6 group-hover:text-cyan-300">
-                Learn more
-                <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
             </div>
           ))}
         </div>
