@@ -1,40 +1,39 @@
 "use client";
 import React, { useState } from "react";
 import Link from "next/link";
-import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram, FaGithub, FaYoutube } from "react-icons/fa";
-import { MdEmail, MdPhone, MdLocationOn, MdArrowForward, MdKeyboardArrowRight, MdCheckCircle } from "react-icons/md";
+import { FaLinkedin, FaTwitter, FaGithub, FaInstagram, FaYoutube } from "react-icons/fa";
+import { ArrowRight, ArrowUpRight, CheckCircle2, Mail, Phone, MapPin } from "lucide-react";
 
 const Footer = () => {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
-  const [hoveredItem, setHoveredItem] = useState(null);
 
   const footerLinks = {
     services: [
-      { name: "Web Development", href: "/services" },
-      { name: "Mobile Applications", href: "/services" },
-      { name: "AI & ML Solutions", href: "/services" },
+      { name: "Custom Software", href: "/services" },
+      { name: "Web Applications", href: "/services" },
+      { name: "Mobile Engineering", href: "/services" },
+      { name: "AI & Automation", href: "/services" },
       { name: "Cloud & DevOps", href: "/services" },
       { name: "UI/UX Design", href: "/services" },
-      { name: "Digital Transformation", href: "/services" },
     ],
     company: [
       { name: "About Us", href: "/about" },
       { name: "Our Team", href: "/team" },
-      { name: "Careers", href: "/careers" },
+      { name: "Portfolio", href: "/portfolio" },
       { name: "Case Studies", href: "/case-studies" },
+      { name: "Technologies", href: "/technologies" },
+      { name: "Careers", href: "/careers" },
       { name: "Blog", href: "/blog" },
-      { name: "Contact", href: "/contact" },
     ],
   };
 
   const socialLinks = [
-    { icon: <FaLinkedin />, href: "https://linkedin.com", label: "LinkedIn" },
-    { icon: <FaTwitter />, href: "https://twitter.com", label: "Twitter" },
-    { icon: <FaGithub />, href: "https://github.com", label: "GitHub" },
-    { icon: <FaInstagram />, href: "https://instagram.com", label: "Instagram" },
-    { icon: <FaYoutube />, href: "https://youtube.com", label: "YouTube" },
-    { icon: <FaFacebook />, href: "https://facebook.com", label: "Facebook" },
+    { icon: <FaLinkedin className="w-3.5 h-3.5" />, href: "https://linkedin.com", label: "LinkedIn" },
+    { icon: <FaGithub className="w-3.5 h-3.5" />, href: "https://github.com", label: "GitHub" },
+    { icon: <FaTwitter className="w-3.5 h-3.5" />, href: "https://twitter.com", label: "Twitter" },
+    { icon: <FaInstagram className="w-3.5 h-3.5" />, href: "https://instagram.com", label: "Instagram" },
+    { icon: <FaYoutube className="w-3.5 h-3.5" />, href: "https://youtube.com", label: "YouTube" },
   ];
 
   const handleSubscribe = (e) => {
@@ -47,205 +46,180 @@ const Footer = () => {
   };
 
   return (
-    <footer className="relative bg-slate-900 dark:bg-gray-950 text-gray-300 overflow-hidden border-t border-slate-800 dark:border-gray-900 transition-colors duration-300">
-      {/* Background Grid Pattern & Ambient Orbs */}
-      <div className="absolute inset-0 opacity-5 pointer-events-none">
-        <div className="absolute inset-0 bg-grid-pattern"></div>
-      </div>
-      
-      <div className="absolute -top-32 -right-32 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div className="absolute -bottom-32 -left-32 w-80 h-80 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
+    <footer className="relative bg-[#090e1a] text-slate-300 border-t border-slate-800/90">
+      {/* Subtle Top Hairline Accent */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-500/40 to-transparent pointer-events-none"
+      />
 
-      {/* Main Content Container */}
-      <div className="relative z-10 w-11/12 max-w-7xl mx-auto px-4 py-16 lg:py-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-          {/* Company Brand Column - 6 columns */}
-          <div className="lg:col-span-6">
-            <div className="mb-6">
-              <Link href="/" className="inline-flex items-center group">
-                <img
-                  src="/logo.png"
-                  alt="QuisitiveTech Logo"
-                  className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
-                />
-              </Link>
-            </div>
-            
-            <p className="text-slate-400 dark:text-gray-400 mb-8 leading-relaxed max-w-xl text-base">
-              QuisitiveTech is a full-service software development and digital transformation agency. We design, engineer, and scale intelligent products that accelerate growth and empower businesses worldwide.
+      <div className="container-editorial pt-12 pb-8 lg:pt-14 lg:pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-10 border-b border-slate-800/80">
+          {/* Brand & Newsletter */}
+          <div className="md:col-span-2 lg:col-span-4">
+            <Link
+              href="/"
+              className="inline-flex items-center mb-4 focus:outline-none group"
+              aria-label="QuisitiveTech Home"
+            >
+              <img
+                src="/logo.png"
+                alt="QuisitiveTech"
+                className="h-6 sm:h-[26px] w-auto object-contain block brightness-0 invert transition-opacity duration-200 group-hover:opacity-85"
+              />
+            </Link>
+
+            <p className="text-slate-400 text-sm leading-relaxed max-w-sm mb-6">
+              Software engineering and digital product studio partnering with ambitious teams to architect, design, and ship dependable systems.
             </p>
-            
-            {/* Newsletter Subscription Card */}
-            <div className="mb-8 max-w-md bg-slate-800/80 dark:bg-gray-900/60 backdrop-blur-md p-5 rounded-2xl border border-slate-700/80 dark:border-gray-800">
-              <h3 className="text-white font-semibold mb-2 text-base flex items-center gap-2">
-                <span>Stay Ahead in Tech</span>
-                <span className="px-2 py-0.5 bg-blue-500/20 text-blue-400 text-xs font-semibold rounded-full border border-blue-500/30">Newsletter</span>
-              </h3>
-              <p className="text-slate-400 dark:text-gray-400 text-xs mb-4">Subscribe for curated insights, case studies, and engineering updates.</p>
 
+            {/* Newsletter */}
+            <div className="max-w-sm">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-300 mb-2.5">
+                Engineering Dispatch
+              </p>
               {subscribed ? (
-                <div className="flex items-center space-x-2 text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 p-3 rounded-xl text-sm animate-in fade-in duration-300">
-                  <MdCheckCircle className="w-5 h-5 shrink-0" />
-                  <span>Thank you for subscribing to QuisitiveTech updates!</span>
+                <div className="flex items-center gap-2 text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 rounded-md px-3 py-2 text-xs font-medium">
+                  <CheckCircle2 className="w-4 h-4 shrink-0" />
+                  <span>Subscribed to QuisitiveTech updates.</span>
                 </div>
               ) : (
-                <form onSubmit={handleSubscribe} className="relative">
+                <form onSubmit={handleSubscribe} className="flex gap-2">
                   <input
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email address"
-                    className="w-full px-4 py-3 bg-slate-900 dark:bg-gray-950 border border-slate-700 dark:border-gray-800 rounded-xl text-white placeholder-slate-400 dark:placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 transition-all text-sm"
+                    placeholder="Work email address"
+                    aria-label="Work email address"
                     required
+                    className="flex-1 min-w-0 px-3 py-2 bg-slate-900/90 border border-slate-800 rounded-md text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/40 transition-colors"
                   />
                   <button
                     type="submit"
-                    className="absolute right-1.5 top-1/2 transform -translate-y-1/2 px-4 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-lg hover:from-blue-500 hover:to-indigo-500 transition-all flex items-center text-xs font-semibold shadow-md shadow-blue-500/20"
+                    className="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-md transition-all duration-200 active:scale-[0.98] inline-flex items-center gap-1.5 shrink-0 group"
                   >
                     <span>Subscribe</span>
-                    <MdArrowForward className="ml-1 w-4 h-4" />
+                    <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
                   </button>
                 </form>
               )}
             </div>
-
-            {/* Social Media Links */}
-            <div>
-              <h4 className="text-slate-300 dark:text-gray-300 font-medium mb-3 text-sm">Connect With Us</h4>
-              <div className="flex flex-wrap gap-2.5">
-                {socialLinks.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-10 h-10 bg-slate-800 dark:bg-gray-900 border border-slate-700 dark:border-gray-800 rounded-xl flex items-center justify-center text-slate-400 dark:text-gray-400 hover:text-blue-400 dark:hover:text-cyan-400 hover:border-blue-500/50 hover:bg-slate-700 dark:hover:bg-gray-800/80 transition-all group shadow-sm"
-                    aria-label={social.label}
-                  >
-                    <span className="group-hover:scale-110 transition-transform">
-                      {social.icon}
-                    </span>
-                  </a>
-                ))}
-              </div>
-            </div>
           </div>
 
-          {/* Quick Links Column - 6 columns */}
-          <div className="lg:col-span-6 flex flex-col justify-between">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-12">
-              {/* Services Column */}
-              <div>
-                <h3 className="text-white font-semibold mb-5 text-base relative inline-block">
-                  Services
-                  <span className="absolute -bottom-1 left-0 w-8 h-0.5 bg-blue-500 rounded-full"></span>
-                </h3>
-                <ul className="space-y-2.5">
-                  {footerLinks.services.map((item) => (
-                    <li key={item.name}>
-                      <Link
-                        href={item.href}
-                        className="text-slate-400 dark:text-gray-400 hover:text-blue-400 dark:hover:text-cyan-400 text-sm transition-colors flex items-center group"
-                        onMouseEnter={() => setHoveredItem(item.name)}
-                        onMouseLeave={() => setHoveredItem(null)}
-                      >
-                        <MdKeyboardArrowRight 
-                          className={`mr-1.5 transition-transform ${hoveredItem === item.name ? 'translate-x-1 text-blue-400' : 'text-slate-600 dark:text-gray-600'}`}
-                        />
-                        <span>{item.name}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          {/* Capabilities Links */}
+          <div className="lg:col-span-2 lg:col-start-6">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white mb-4">
+              Capabilities
+            </h3>
+            <ul className="space-y-2.5">
+              {footerLinks.services.map((item) => (
+                <li key={item.name}>
+                  <Link
+                    href={item.href}
+                    className="text-sm text-slate-400 hover:text-white transition-colors"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-              {/* Company Column */}
-              <div>
-                <h3 className="text-white font-semibold mb-5 text-base relative inline-block">
-                  Company
-                  <span className="absolute -bottom-1 left-0 w-8 h-0.5 bg-indigo-500 rounded-full"></span>
-                </h3>
-                <ul className="space-y-2.5">
-                  {footerLinks.company.map((item) => (
-                    <li key={item.name}>
-                      <Link
-                        href={item.href}
-                        className="text-slate-400 dark:text-gray-400 hover:text-blue-400 dark:hover:text-cyan-400 text-sm transition-colors flex items-center group"
-                        onMouseEnter={() => setHoveredItem(item.name)}
-                        onMouseLeave={() => setHoveredItem(null)}
-                      >
-                        <MdKeyboardArrowRight 
-                          className={`mr-1.5 transition-transform ${hoveredItem === item.name ? 'translate-x-1 text-indigo-400' : 'text-slate-600 dark:text-gray-600'}`}
-                        />
-                        <span>{item.name}</span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+          {/* Company Links */}
+          <div className="lg:col-span-2">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white mb-4">
+              Company
+            </h3>
+            <ul className="space-y-2.5">
+              {footerLinks.company.map((item) => (
+                <li key={item.name}>
+                  <Link
+                    href={item.href}
+                    className="text-sm text-slate-400 hover:text-white transition-colors"
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            {/* Responsive Contact Info Row */}
-            <div className="mt-12 pt-8 border-t border-slate-800 dark:border-gray-900">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div className="flex items-center space-x-3 bg-slate-800/50 dark:bg-gray-900/40 p-3 rounded-xl border border-slate-700/80 dark:border-gray-800/80">
-                  <div className="w-10 h-10 bg-blue-500/10 border border-blue-500/30 rounded-lg flex items-center justify-center shrink-0">
-                    <MdPhone className="text-blue-400 w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs text-slate-400 dark:text-gray-500 font-medium">Direct Line</div>
-                    <a href="tel:+18005550199" className="text-xs font-semibold text-white hover:text-blue-400 transition-colors">
-                      +1 (800) 555-0199
-                    </a>
-                  </div>
-                </div>
+          {/* Direct Contact */}
+          <div className="md:col-span-2 lg:col-span-3">
+            <h3 className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white mb-4">
+              Contact
+            </h3>
+            <ul className="space-y-3 text-sm text-slate-400">
+              <li className="flex items-center gap-2.5">
+                <span className="w-7 h-7 rounded-md bg-slate-900 border border-slate-800 flex items-center justify-center text-blue-400 shrink-0">
+                  <Mail className="w-3.5 h-3.5" />
+                </span>
+                <a
+                  href="mailto:contact@quisitivetech.com"
+                  className="hover:text-white transition-colors"
+                >
+                  contact@quisitivetech.com
+                </a>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <span className="w-7 h-7 rounded-md bg-slate-900 border border-slate-800 flex items-center justify-center text-blue-400 shrink-0">
+                  <Phone className="w-3.5 h-3.5" />
+                </span>
+                <a
+                  href="tel:+18005550199"
+                  className="hover:text-white transition-colors"
+                >
+                  +1 (800) 555-0199
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <span className="w-7 h-7 rounded-md bg-slate-900 border border-slate-800 flex items-center justify-center text-blue-400 shrink-0 mt-0.5">
+                  <MapPin className="w-3.5 h-3.5" />
+                </span>
+                <span className="leading-snug">
+                  500 Howard Street, San Francisco, CA
+                </span>
+              </li>
+            </ul>
 
-                <div className="flex items-center space-x-3 bg-slate-800/50 dark:bg-gray-900/40 p-3 rounded-xl border border-slate-700/80 dark:border-gray-800/80">
-                  <div className="w-10 h-10 bg-sky-500/10 border border-sky-500/30 rounded-lg flex items-center justify-center shrink-0">
-                    <MdEmail className="text-sky-400 w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs text-slate-400 dark:text-gray-500 font-medium">Inquiries</div>
-                    <a href="mailto:contact@quisitivetech.com" className="text-xs font-semibold text-white hover:text-blue-400 transition-colors truncate block">
-                      contact@quisitivetech.com
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-3 bg-slate-800/50 dark:bg-gray-900/40 p-3 rounded-xl border border-slate-700/80 dark:border-gray-800/80">
-                  <div className="w-10 h-10 bg-purple-500/10 border border-purple-500/30 rounded-lg flex items-center justify-center shrink-0">
-                    <MdLocationOn className="text-purple-400 w-5 h-5" />
-                  </div>
-                  <div>
-                    <div className="text-xs text-slate-400 dark:text-gray-500 font-medium">Headquarters</div>
-                    <div className="text-xs font-semibold text-white">San Francisco, CA</div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <Link
+              href="/contact"
+              className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors group"
+            >
+              <span>Start a project</span>
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-16 pt-8 border-t border-slate-800 dark:border-gray-900 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-400 dark:text-gray-500">
-          <div>
-            © {new Date().getFullYear()} <span className="text-white font-semibold">QuisitiveTech</span>. All rights reserved.
-          </div>
-          
-          <div className="flex flex-wrap items-center justify-center gap-6">
-            <Link href="/privacy" className="hover:text-blue-400 transition-colors">
+        {/* Bottom Legal & Socials */}
+        <div className="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-2">
+            <span>© {new Date().getFullYear()} QuisitiveTech. All rights reserved.</span>
+            <Link href="/contact" className="hover:text-slate-300 transition-colors">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-blue-400 transition-colors">
+            <Link href="/contact" className="hover:text-slate-300 transition-colors">
               Terms of Service
             </Link>
-            <Link href="/security" className="hover:text-blue-400 transition-colors">
+            <Link href="/contact" className="hover:text-slate-300 transition-colors">
               Security
             </Link>
-            <div className="flex items-center space-x-2 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full text-emerald-400">
-              <span className="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></span>
-              <span className="font-semibold text-[11px]">24/7 Global Support</span>
-            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {socialLinks.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                className="w-8 h-8 rounded-md border border-slate-800/90 bg-slate-900/60 flex items-center justify-center text-slate-400 hover:text-white hover:border-slate-600 hover:bg-slate-800/80 transition-colors"
+              >
+                {social.icon}
+              </a>
+            ))}
           </div>
         </div>
       </div>

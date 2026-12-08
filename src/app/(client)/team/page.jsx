@@ -1,608 +1,390 @@
 "use client";
-import React, { useState, useEffect } from "react";
-import { FaLinkedin, FaTwitter, FaGithub, FaEnvelope, FaQuoteLeft, FaCrown, FaChevronDown } from "react-icons/fa";
+import React, { useState } from "react";
+import Link from "next/link";
+import { FaLinkedin, FaTwitter, FaGithub, FaEnvelope } from "react-icons/fa";
+import { ArrowRight } from "lucide-react";
 
 const TeamPage = () => {
-  const [activeFilter, setActiveFilter] = useState("all");
-  const [hoveredMember, setHoveredMember] = useState(null);
-  const [expandedTeams, setExpandedTeams] = useState({});
-  const [glowingLines, setGlowingLines] = useState([]);
+  const [activeDepartment, setActiveDepartment] = useState("All");
 
   const leadershipTeam = [
     {
       id: 1,
-      name: "Alex Morgan",
+      name: "Md Jafor Ahmed",
       role: "CEO & Founder",
-      image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      bio: "15+ years in tech industry, passionate about innovation and digital transformation.",
+      image:
+        "https://ik.imagekit.io/Soclav/Founder.png",
+      bio: "",
+      expertise: ["Strategy", "Leadership"],
       social: {
         linkedin: "https://linkedin.com",
         twitter: "https://twitter.com",
-        email: "alex@example.com"
+        email: "alex@quisitivetech.com",
       },
-      expertise: ["Strategy", "Leadership", "AI/ML"],
-      color: "from-cyan-500 to-blue-600",
-      reportsTo: null,
-      connectsTo: [2, 3],
-      level: 0
     },
     {
       id: 2,
-      name: "Sarah Chen",
+      name: "Adnan Chowdhury",
       role: "Chief Technology Officer",
-      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      bio: "Expert in scalable architecture and emerging technologies with 12+ years experience.",
+      image:
+        "https://ik.imagekit.io/Soclav/654464546_1798021641159774_9104040601895256946_n.jpg",
+      bio: "Systems architect with 12+ years building distributed cloud platforms and secure production infrastructure.",
+      expertise: ["Cloud Architecture", "DevOps", "Security"],
       social: {
         linkedin: "https://linkedin.com",
         github: "https://github.com",
-        email: "sarah@example.com"
+        email: "sarah@quisitivetech.com",
       },
-      expertise: ["Cloud Architecture", "DevOps", "Security"],
-      color: "from-blue-500 to-purple-600",
-      reportsTo: 1,
-      connectsTo: [4, 5, 6, 7, 8],
-      level: 1,
-      department: "development"
     },
     {
       id: 3,
-      name: "Michael Rodriguez",
-      role: "Head of Engineering",
-      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      bio: "Specializes in building high-performance teams and complex systems architecture.",
+      name: "Abdur Rahman",
+      role: "Manager, Tech & Operations",
+      image:
+        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=85",
+      bio: "Leads engineering standards, delivery velocity, and multi-disciplinary product squads.",
+      expertise: ["System Design", "Team Leadership", "Agile"],
       social: {
         linkedin: "https://linkedin.com",
         github: "https://github.com",
-        email: "michael@example.com"
+        email: "michael@quisitivetech.com",
       },
-      expertise: ["System Design", "Team Leadership", "Agile"],
-      color: "from-purple-500 to-pink-600",
-      reportsTo: 1,
-      connectsTo: [9, 10, 11],
-      level: 1,
-      department: "design-qa"
-    }
+    },
   ];
 
-  const developmentTeam = {
-    title: "Development Team",
-    lead: "Sarah Chen (CTO)",
-    color: "from-blue-500/20 to-purple-500/20",
-    borderColor: "border-blue-500/30",
-    iconColor: "text-blue-400",
-    members: [
-      {
-        id: 4,
-        name: "David Kim",
-        role: "Senior Full-Stack Developer",
-        image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-        bio: "Expert in React, Node.js, and microservices architecture.",
-        social: {
-          linkedin: "https://linkedin.com",
-          github: "https://github.com",
-          email: "david@example.com"
-        },
-        expertise: ["React", "Node.js", "AWS", "TypeScript"],
-        color: "from-green-500 to-emerald-600",
-        reportsTo: 2
-      },
-      {
-        id: 5,
-        name: "Emma Wilson",
-        role: "Frontend Lead",
-        image: "https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-        bio: "Passionate about UI/UX and creating beautiful web applications.",
-        social: {
-          linkedin: "https://linkedin.com",
-          github: "https://github.com",
-          email: "emma@example.com"
-        },
-        expertise: ["React", "Next.js", "UI/UX", "Animation"],
-        color: "from-pink-500 to-rose-600",
-        reportsTo: 2
-      },
-      {
-        id: 6,
-        name: "James Patel",
-        role: "Backend Engineer",
-        image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-        bio: "Specializes in scalable backend systems and API design.",
-        social: {
-          linkedin: "https://linkedin.com",
-          github: "https://github.com",
-          email: "james@example.com"
-        },
-        expertise: ["Python", "Django", "PostgreSQL", "Redis"],
-        color: "from-orange-500 to-red-600",
-        reportsTo: 2
-      },
-      {
-        id: 7,
-        name: "Lisa Zhang",
-        role: "Mobile Developer",
-        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-        bio: "Creates seamless mobile experiences across iOS and Android.",
-        social: {
-          linkedin: "https://linkedin.com",
-          github: "https://github.com",
-          email: "lisa@example.com"
-        },
-        expertise: ["React Native", "Swift", "Android", "Firebase"],
-        color: "from-indigo-500 to-blue-600",
-        reportsTo: 2
-      },
-      {
-        id: 8,
-        name: "Ryan Carter",
-        role: "DevOps Engineer",
-        image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-        bio: "Ensures smooth deployments and robust infrastructure.",
-        social: {
-          linkedin: "https://linkedin.com",
-          github: "https://github.com",
-          email: "ryan@example.com"
-        },
-        expertise: ["Kubernetes", "Docker", "CI/CD", "AWS"],
-        color: "from-cyan-500 to-teal-600",
-        reportsTo: 2
-      }
-    ]
-  };
-
-  const designTeam = {
-    title: "Design & UX Team",
-    lead: "Michael Rodriguez",
-    color: "from-purple-500/20 to-pink-500/20",
-    borderColor: "border-purple-500/30",
-    iconColor: "text-purple-400",
-    members: [
-      {
-        id: 9,
-        name: "Sophia Lee",
-        role: "Lead UI/UX Designer",
-        image: "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-        bio: "Creates intuitive and beautiful user experiences.",
-        social: {
-          linkedin: "https://linkedin.com",
-          twitter: "https://twitter.com",
-          email: "sophia@example.com"
-        },
-        expertise: ["Figma", "User Research", "Prototyping", "Design Systems"],
-        color: "from-violet-500 to-purple-600",
-        reportsTo: 3
-      },
-      {
-        id: 10,
-        name: "Carlos Mendez",
-        role: "Product Designer",
-        image: "https://images.unsplash.com/photo-1507591064344-4c6ce005-128?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-        bio: "Focuses on user-centric design and product strategy.",
-        social: {
-          linkedin: "https://linkedin.com",
-          twitter: "https://twitter.com",
-          email: "carlos@example.com"
-        },
-        expertise: ["Product Strategy", "UX Design", "User Testing"],
-        color: "from-amber-500 to-orange-600",
-        reportsTo: 3
-      }
-    ]
-  };
-
-  const qaTeam = {
-    title: "Quality Assurance",
-    lead: "Michael Rodriguez",
-    color: "from-emerald-500/20 to-green-500/20",
-    borderColor: "border-emerald-500/30",
-    iconColor: "text-emerald-400",
-    members: [
-      {
-        id: 11,
-        name: "Priya Sharma",
-        role: "QA Lead",
-        image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-        bio: "Ensures software quality and reliability.",
-        social: {
-          linkedin: "https://linkedin.com",
-          email: "priya@example.com"
-        },
-        expertise: ["Automated Testing", "Performance Testing", "Security Testing"],
-        color: "from-emerald-500 to-green-600",
-        reportsTo: 3
-      }
-    ]
-  };
-
-  const filters = [
-    { id: "all", label: "All Teams", count: 11 },
-    { id: "development", label: "Development", count: 5 },
-    { id: "design", label: "Design", count: 2 },
-    { id: "qa", label: "Quality Assurance", count: 1 }
+  const teamMembers = [
+    {
+      id: 4,
+      name: "Rasel Hossine",
+      role: "Senior Full-Stack Developer",
+      department: "Development",
+      image:
+        "https://ik.imagekit.io/Soclav/team%20member-4.jpg",
+      bio: "Architects full-stack web platforms and microservices in React, Node.js, and TypeScript.",
+      expertise: ["React", "Node.js", "AWS", "TypeScript"],
+      social: { linkedin: "https://linkedin.com", github: "https://github.com" },
+    },
+    {
+      id: 5,
+      name: "Emma Wilson",
+      role: "Frontend Lead",
+      department: "Development",
+      image:
+        "https://images.unsplash.com/photo-1494790108755-2616b612b786?auto=format&fit=crop&w=800&q=85",
+      bio: "Focuses on accessible component architecture, performance budgets, and modern Next.js applications.",
+      expertise: ["React", "Next.js", "Design Systems"],
+      social: { linkedin: "https://linkedin.com", github: "https://github.com" },
+    },
+    {
+      id: 6,
+      name: "James Patel",
+      role: "Backend Engineer",
+      department: "Development",
+      image:
+        "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=85",
+      bio: "Specializes in high-throughput APIs, relational data modeling, and background processing pipelines.",
+      expertise: ["Python", "Django", "PostgreSQL", "Redis"],
+      social: { linkedin: "https://linkedin.com", github: "https://github.com" },
+    },
+    {
+      id: 7,
+      name: "Lisa Zhang",
+      role: "Mobile Developer",
+      department: "Development",
+      image:
+        "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=85",
+      bio: "Engineers cross-platform and native iOS/Android applications with offline-first synchronization.",
+      expertise: ["React Native", "Swift", "Android", "Firebase"],
+      social: { linkedin: "https://linkedin.com", github: "https://github.com" },
+    },
+    {
+      id: 8,
+      name: "Ryan Carter",
+      role: "DevOps Engineer",
+      department: "Development",
+      image:
+        "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=85",
+      bio: "Maintains container infrastructure, zero-downtime CI/CD pipelines, and cloud security posture.",
+      expertise: ["Kubernetes", "Docker", "CI/CD", "AWS"],
+      social: { linkedin: "https://linkedin.com", github: "https://github.com" },
+    },
+    {
+      id: 9,
+      name: "Sophia Lee",
+      role: "Lead UI/UX Designer",
+      department: "Design",
+      image:
+        "https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=800&q=85",
+      bio: "Crafts clear information architecture, enterprise design systems, and research-backed interfaces.",
+      expertise: ["Figma", "User Research", "Design Systems"],
+      social: { linkedin: "https://linkedin.com", twitter: "https://twitter.com" },
+    },
+    {
+      id: 10,
+      name: "Carlos Mendez",
+      role: "Product Designer",
+      department: "Design",
+      image:
+        "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=85",
+      bio: "Bridges product strategy and visual execution through interactive prototyping and user testing.",
+      expertise: ["Product Strategy", "UX Design", "Prototyping"],
+      social: { linkedin: "https://linkedin.com", twitter: "https://twitter.com" },
+    },
+    {
+      id: 11,
+      name: "Maisha Fahmida Islam",
+      role: "Client Relations & Team Lead",
+      department: "Quality Assurance",
+      image:
+        "https://ik.imagekit.io/Soclav/935564201_1555501589933519_8978579008818623774_n.jpg",
+      bio: "Leads automated end-to-end testing, load verification, and release readiness across client teams.",
+      expertise: ["Automated Testing", "Performance QA", "Security"],
+      social: { linkedin: "https://linkedin.com" },
+    },
   ];
 
-  const allTeams = [developmentTeam, designTeam, qaTeam];
+  const departments = ["All", "Development", "Design", "Quality Assurance"];
 
-  useEffect(() => {
-    // Initialize all teams as expanded
-    const initialExpanded = {};
-    allTeams.forEach(team => {
-      initialExpanded[team.title] = true;
-    });
-    setExpandedTeams(initialExpanded);
-  }, []);
-
-  const toggleTeam = (teamTitle) => {
-    setExpandedTeams(prev => ({
-      ...prev,
-      [teamTitle]: !prev[teamTitle]
-    }));
-  };
-
-  const getAllMembers = () => {
-    return [
-      ...leadershipTeam,
-      ...developmentTeam.members,
-      ...designTeam.members,
-      ...qaTeam.members
-    ];
-  };
-
-  const ConnectionLine = ({ fromId, toId }) => {
-    const [isVisible, setIsVisible] = useState(false);
-
-    useEffect(() => {
-      const timer = setTimeout(() => setIsVisible(true), 500);
-      return () => clearTimeout(timer);
-    }, []);
-
-    const getColor = (level) => {
-      switch(level) {
-        case 0: return "cyan";
-        case 1: return "blue";
-        default: return "purple";
-      }
-    };
-
-    return (
-      <div className={`absolute transition-all duration-1000 ${isVisible ? 'opacity-100' : 'opacity-0'}`}>
-        <div className={`relative h-0.5 bg-gradient-to-r from-${getColor(fromId)}-500 to-${getColor(toId)}-500 animate-pulse`}>
-          <div className={`absolute -top-1 w-2 h-2 rounded-full bg-${getColor(toId)}-500 animate-ping`}></div>
-        </div>
-      </div>
-    );
-  };
-
-  const LeadershipCard = ({ member }) => (
-    <div 
-      className="relative group"
-      onMouseEnter={() => setHoveredMember(member.id)}
-      onMouseLeave={() => setHoveredMember(null)}
-    >
-      {/* Connection lines placeholder */}
-      <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2 w-0.5 h-12 bg-linear-to-b from-cyan-500 to-blue-500 opacity-50"></div>
-      
-      <div className={`relative bg-linear-to-br ${member.color} p-0.5 rounded-2xl backdrop-blur-sm`}>
-        <div className="relative bg-gray-900 rounded-2xl p-6">
-          {/* Crown for CEO */}
-          {member.level === 0 && (
-            <div className="absolute -top-3 left-1/2 transform -translate-x-1/2">
-              <div className="bg-linear-to-r from-yellow-400 to-amber-500 p-2 rounded-full">
-                <FaCrown className="w-4 h-4 text-gray-900" />
-              </div>
-            </div>
-          )}
-          
-          <div className="flex flex-col items-center text-center">
-            <div className="relative mb-4">
-              <div className={`absolute inset-0 bg-linear-to-br ${member.color} rounded-full opacity-30 blur`}></div>
-              <img
-                src={member.image}
-                alt={member.name}
-                className="w-40 h-40 object-cover border-4 border-gray-800 relative z-10"
-              />
-              {member.level === 0 && (
-                <div className="absolute -bottom-2 -right-2 bg-linear-to-r from-cyan-600 to-blue-600 rounded-full p-2">
-                  <span className="text-xs font-bold text-white">CEO</span>
-                </div>
-              )}
-            </div>
-            
-            <h3 className="text-xl font-bold text-white mb-1">{member.name}</h3>
-            <p className="text-cyan-400 font-medium mb-3">{member.role}</p>
-            <p className="text-gray-400 text-sm mb-4">{member.bio}</p>
-            
-            <div className="flex flex-wrap gap-2 justify-center mb-4">
-              {member.expertise.map((skill, index) => (
-                <span
-                  key={index}
-                  className="px-3 py-1 bg-gray-800 text-gray-300 text-xs font-medium rounded-full"
-                >
-                  {skill}
-                </span>
-              ))}
-            </div>
-            
-            {/* Social Links */}
-            <div className={`flex gap-3 transition-all duration-300 ${
-              hoveredMember === member.id ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
-            }`}>
-              {member.social.linkedin && (
-                <a href={member.social.linkedin} className="text-gray-400 hover:text-cyan-400 transition-colors">
-                  <FaLinkedin className="w-5 h-5" />
-                </a>
-              )}
-              {member.social.twitter && (
-                <a href={member.social.twitter} className="text-gray-400 hover:text-blue-400 transition-colors">
-                  <FaTwitter className="w-5 h-5" />
-                </a>
-              )}
-              {member.social.github && (
-                <a href={member.social.github} className="text-gray-400 hover:text-white transition-colors">
-                  <FaGithub className="w-5 h-5" />
-                </a>
-              )}
-              {member.social.email && (
-                <a href={`mailto:${member.social.email}`} className="text-gray-400 hover:text-red-400 transition-colors">
-                  <FaEnvelope className="w-5 h-5" />
-                </a>
-              )}
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-
-  const TeamSection = ({ team }) => (
-    <div className="mb-12">
-      <div 
-        className={`sticky top-4 z-10 bg-gradient-to-r ${team.color} backdrop-blur-sm border ${team.borderColor} rounded-xl p-4 mb-6 cursor-pointer transition-all duration-300 hover:scale-[1.02]`}
-        onClick={() => toggleTeam(team.title)}
-      >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center space-x-3">
-            <div className={`p-2 rounded-lg bg-gray-900/50 ${team.iconColor}`}>
-              <span className="text-lg font-bold">{team.members.length}</span>
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-white">{team.title}</h3>
-              <p className="text-gray-300 text-sm">Reports to: {team.lead}</p>
-            </div>
-          </div>
-          <div className="flex items-center space-x-4">
-            <span className="text-gray-300 text-sm">{team.members.length} members</span>
-            <FaChevronDown className={`text-white transition-transform duration-300 ${expandedTeams[team.title] ? 'rotate-180' : ''}`} />
-          </div>
-        </div>
-      </div>
-
-      {expandedTeams[team.title] && (
-        <div className="relative">
-          {/* Connection lines from leadership to team */}
-          <div className="absolute left-1/2 top-0 w-0.5 h-8 bg-linear-to-b from-blue-500/50 to-transparent"></div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
-            {team.members.map((member) => (
-              <div 
-                key={member.id}
-                className="relative group"
-                onMouseEnter={() => setHoveredMember(member.id)}
-                onMouseLeave={() => setHoveredMember(null)}
-              >
-                <div className={`bg-linear-to-br ${member.color} p-0.5 rounded-xl backdrop-blur-sm transition-all duration-300 group-hover:scale-[1.02]`}>
-                  <div className="bg-gray-900 rounded-xl p-4">
-                    <div className="flex items-start space-x-4">
-                      <div className="relative shrink-0">
-                        <div className={`absolute inset-0 bg-linear-to-br ${member.color} rounded-full opacity-30 blur`}></div>
-                        <img
-                          src={member.image}
-                          alt={member.name}
-                          className="w-16 h-16 rounded-full object-cover border-2 border-gray-800 relative z-10"
-                        />
-                      </div>
-                      <div className="flex-1">
-                        <h4 className="font-bold text-white text-sm">{member.name}</h4>
-                        <p className="text-cyan-400 text-xs mb-2">{member.role}</p>
-                        <div className="flex flex-wrap gap-1 mb-2">
-                          {member.expertise.slice(0, 2).map((skill, index) => (
-                            <span
-                              key={index}
-                              className="px-2 py-0.5 bg-gray-800 text-gray-300 text-xs rounded-full"
-                            >
-                              {skill}
-                            </span>
-                          ))}
-                        </div>
-                        <div className={`flex gap-2 transition-all duration-300 ${
-                          hoveredMember === member.id ? 'opacity-100' : 'opacity-0'
-                        }`}>
-                          {member.social.linkedin && (
-                            <a href={member.social.linkedin} className="text-gray-400 hover:text-cyan-400">
-                              <FaLinkedin className="w-3 h-3" />
-                            </a>
-                          )}
-                          {member.social.email && (
-                            <a href={`mailto:${member.social.email}`} className="text-gray-400 hover:text-red-400">
-                              <FaEnvelope className="w-3 h-3" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                
-                {/* Individual connection line */}
-                <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 w-0.5 h-3 bg-linear-to-b from-blue-500/50 to-transparent"></div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  );
+  const filteredMembers =
+    activeDepartment === "All"
+      ? teamMembers
+      : teamMembers.filter((m) => m.department === activeDepartment);
 
   return (
-    <div className="min-h-screen bg-gray-900 pt-20 pb-32">
-      <style jsx>{`
-        @keyframes pulse {
-          0%, 100% { opacity: 0.3; }
-          50% { opacity: 1; }
-        }
-        @keyframes float {
-          0%, 100% { transform: translateY(0px); }
-          50% { transform: translateY(-10px); }
-        }
-        .animate-float {
-          animation: float 3s ease-in-out infinite;
-        }
-      `}</style>
-
-      {/* Animated Background */}
-      <div className="absolute inset-0 overflow-hidden">
-        {/* Grid pattern */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `linear-gradient(90deg, #06b6d4 1px, transparent 1px),
-                             linear-gradient(180deg, #06b6d4 1px, transparent 1px)`,
-            backgroundSize: '50px 50px',
-          }}></div>
-        </div>
-        
-        {/* Animated orbs */}
-        <div className="absolute top-20 right-20 w-72 h-72 bg-linear-to-br from-cyan-500/10 to-blue-600/10 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-20 left-20 w-72 h-72 bg-linear-to-br from-purple-500/10 to-pink-600/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
-        
-        {/* Floating particles */}
-        {[...Array(20)].map((_, i) => (
-          <div
-            key={i}
-            className="absolute w-1 h-1 bg-cyan-500/30 rounded-full animate-float"
-            style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 5}s`,
-              animationDuration: `${3 + Math.random() * 4}s`
-            }}
-          ></div>
-        ))}
-      </div>
-
-      <div className="relative z-10 container mx-auto px-4">
-        {/* Header */}
-        <div className="text-center mb-16 max-w-4xl mx-auto">
-          <div className="inline-flex items-center space-x-2 mb-4">
-            <div className="w-3 h-0.5 bg-cyan-400"></div>
-            <span className="text-cyan-400 font-semibold tracking-wider text-sm uppercase">
-              Leadership & Team Structure
-            </span>
-            <div className="w-3 h-0.5 bg-cyan-400"></div>
-          </div>
-          
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6">
-            Executive Leadership
-            <span className="text-cyan-400 block mt-2">& Teams</span>
+    <main className="bg-white dark:bg-[#090e1a] min-h-screen pt-32 md:pt-36">
+      {/* Header */}
+      <div className="container-editorial pb-14 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div className="max-w-3xl">
+          <p className="eyebrow mb-4">Our People</p>
+          <h1 className="heading-page text-slate-950 dark:text-white mb-5">
+            The engineers, designers, and leaders behind QuisitiveTech.
           </h1>
-          
-          <p className="text-xl text-gray-300 mb-8 max-w-3xl mx-auto">
-            Meet our leadership team and explore the talented groups they oversee. 
-            Each team connects directly to their respective leaders.
+          <p className="body-lead text-slate-600 dark:text-slate-400">
+            Every client engagement is staffed by senior practitioners who take direct ownership of architecture, design quality, and production reliability.
           </p>
         </div>
-
-        {/* Leadership Section */}
-        <div className="relative mb-20">
-          <div className="text-center mb-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
-              Executive Leadership
-            </h2>
-            <p className="text-gray-400">The visionaries guiding our company's direction</p>
-          </div>
-
-          {/* Main connection line from CEO */}
-          <div className="absolute left-1/2 top-full transform -translate-x-1/2 w-0.5 h-16 bg-gradient-to-b from-cyan-500 via-blue-500 to-purple-500 opacity-50"></div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-            {leadershipTeam.map((member, index) => (
-              <div key={member.id} className={`relative ${index === 0 ? 'md:col-span-3 md:w-1/2 md:mx-auto' : ''}`}>
-                <LeadershipCard member={member} />
-                
-                {/* Connection lines from CEO to CTO and Head of Eng */}
-                {member.level === 0 && (
-                  <>
-                    <div className="absolute top-full left-1/4 w-1/2 h-8 border-t border-x border-cyan-500/30 rounded-t-lg opacity-50"></div>
-                    <div className="absolute top-full left-1/4 transform -translate-x-1/2 w-0.5 h-8 bg-gradient-to-b from-cyan-500 to-blue-500 opacity-50"></div>
-                    <div className="absolute top-full left-3/4 transform -translate-x-1/2 w-0.5 h-8 bg-gradient-to-b from-cyan-500 to-purple-500 opacity-50"></div>
-                  </>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Teams Section */}
-        <div className="mt-32">
-          <div className="text-center mb-12">
-            <h2 className="text-2xl md:text-3xl font-bold text-white mb-2">
-              Departments & Teams
-            </h2>
-            <p className="text-gray-400">Click on team headers to expand/collapse</p>
-          </div>
-
-          {/* Filter Tabs */}
-          <div className="flex flex-wrap justify-center gap-4 mb-12">
-            {filters.map((filter) => (
-              <button
-                key={filter.id}
-                onClick={() => setActiveFilter(filter.id)}
-                className={`px-6 py-3 rounded-full font-medium transition-all flex items-center space-x-2 ${
-                  activeFilter === filter.id
-                    ? "bg-gradient-to-r from-cyan-600 to-blue-600 text-white shadow-lg shadow-cyan-500/20"
-                    : "bg-gray-800/50 backdrop-blur-sm border border-gray-700 text-gray-300 hover:border-cyan-500/50 hover:text-white"
-                }`}
-              >
-                <span>{filter.label}</span>
-                <span className={`px-2 py-1 text-xs rounded-full ${
-                  activeFilter === filter.id
-                    ? "bg-white/20"
-                    : "bg-gray-700/50"
-                }`}>
-                  {filter.count}
-                </span>
-              </button>
-            ))}
-          </div>
-
-          {/* Teams Display */}
-          <div className="space-y-8">
-            {allTeams.map((team) => (
-              (activeFilter === "all" || activeFilter === team.title.toLowerCase().split(' ')[0]) && (
-                <TeamSection key={team.title} team={team} />
-              )
-            ))}
-          </div>
-        </div>
-
-        {/* CTA Section */}
-        <div className="mt-20 max-w-4xl mx-auto">
-          <div className="bg-gradient-to-r from-gray-800/30 to-gray-900/30 backdrop-blur-sm border border-gray-700/50 rounded-2xl p-8 md:p-12 text-center">
-            <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-              Join Our Growing Family
-            </h3>
-            <p className="text-gray-300 mb-8 max-w-2xl mx-auto">
-              We're always looking for talented individuals to join our teams. 
-              Explore opportunities to work with our leadership and contribute to exciting projects.
-            </p>
-            <button className="px-8 py-4 bg-gradient-to-r from-cyan-600 to-blue-600 text-white font-semibold rounded-lg hover:from-cyan-700 hover:to-blue-700 transition-all shadow-lg shadow-cyan-500/20 flex items-center justify-center mx-auto group">
-              <span>View Career Opportunities</span>
-              <svg className="w-5 h-5 ml-2 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-              </svg>
-            </button>
-          </div>
-        </div>
       </div>
-    </div>
+
+      {/* Executive Leadership */}
+      <section className="section-padding bg-[#f8fafc] dark:bg-[#0c1222] border-b border-slate-200/80 dark:border-slate-800/80">
+        <div className="container-editorial">
+          <div className="max-w-2xl mb-12">
+            <p className="eyebrow mb-2">Leadership</p>
+            <h2 className="text-2xl sm:text-3xl font-semibold text-slate-950 dark:text-white tracking-tight">
+              Executive &amp; Technical Direction
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+            {leadershipTeam.map((leader) => (
+              <article key={leader.id} className="group flex flex-col">
+                <div className="aspect-[4/5] w-full overflow-hidden rounded-lg bg-slate-200 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-800 mb-5">
+                  <img
+                    src={leader.image}
+                    alt={`${leader.name} — ${leader.role}`}
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+
+                <div className="flex items-start justify-between gap-2 mb-1">
+                  <h3 className="text-xl font-semibold text-slate-950 dark:text-white">
+                    {leader.name}
+                  </h3>
+                  <div className="flex items-center gap-2.5 pt-1 text-slate-400">
+                    {leader.social.linkedin && (
+                      <a
+                        href={leader.social.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${leader.name} LinkedIn`}
+                        className="hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
+                      >
+                        <FaLinkedin className="w-4 h-4" />
+                      </a>
+                    )}
+                    {leader.social.github && (
+                      <a
+                        href={leader.social.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${leader.name} GitHub`}
+                        className="hover:text-slate-900 dark:hover:text-white transition-colors"
+                      >
+                        <FaGithub className="w-4 h-4" />
+                      </a>
+                    )}
+                    {leader.social.twitter && (
+                      <a
+                        href={leader.social.twitter}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${leader.name} Twitter`}
+                        className="hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
+                      >
+                        <FaTwitter className="w-4 h-4" />
+                      </a>
+                    )}
+                    {leader.social.email && (
+                      <a
+                        href={`mailto:${leader.social.email}`}
+                        aria-label={`Email ${leader.name}`}
+                        className="hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
+                      >
+                        <FaEnvelope className="w-4 h-4" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                <p className="text-xs font-medium uppercase tracking-[0.08em] text-blue-700 dark:text-blue-400 mb-3">
+                  {leader.role}
+                </p>
+
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4 flex-1">
+                  {leader.bio}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-200 dark:border-slate-800">
+                  {leader.expertise.map((skill) => (
+                    <span
+                      key={skill}
+                      className="text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-2 py-0.5 rounded-sm"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Engineering, Design & QA Directory */}
+      <section className="section-padding bg-white dark:bg-[#090e1a] border-b border-slate-200/80 dark:border-slate-800/80">
+        <div className="container-editorial">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <p className="eyebrow mb-2">Delivery Teams</p>
+              <h2 className="text-2xl sm:text-3xl font-semibold text-slate-950 dark:text-white tracking-tight">
+                Engineering, Design &amp; Quality Assurance
+              </h2>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {departments.map((dept) => (
+                <button
+                  key={dept}
+                  type="button"
+                  onClick={() => setActiveDepartment(dept)}
+                  className={`px-3.5 py-2 rounded-md text-xs font-medium transition-colors border ${activeDepartment === dept
+                    ? "bg-slate-950 dark:bg-blue-600 text-white border-slate-950 dark:border-blue-600"
+                    : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-800 hover:border-slate-400"
+                    }`}
+                >
+                  {dept}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            {filteredMembers.map((member) => (
+              <article key={member.id} className="group flex flex-col">
+                <div className="aspect-[4/5] w-full overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 mb-4">
+                  <img
+                    src={member.image}
+                    alt={`${member.name} — ${member.role}`}
+                    className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
+
+                <div className="flex items-start justify-between gap-2 mb-1">
+                  <h3 className="text-base font-semibold text-slate-950 dark:text-white">
+                    {member.name}
+                  </h3>
+                  <div className="flex items-center gap-2 pt-0.5 text-slate-400">
+                    {member.social.linkedin && (
+                      <a
+                        href={member.social.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${member.name} LinkedIn`}
+                        className="hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
+                      >
+                        <FaLinkedin className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                    {member.social.github && (
+                      <a
+                        href={member.social.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${member.name} GitHub`}
+                        className="hover:text-slate-900 dark:hover:text-white transition-colors"
+                      >
+                        <FaGithub className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                    {member.social.twitter && (
+                      <a
+                        href={member.social.twitter}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${member.name} Twitter`}
+                        className="hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
+                      >
+                        <FaTwitter className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+
+                <p className="text-xs text-blue-700 dark:text-blue-400 font-medium mb-2.5">
+                  {member.role}
+                </p>
+
+                <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mb-4 flex-1">
+                  {member.bio}
+                </p>
+
+                <div className="flex flex-wrap gap-1.5 pt-3 border-t border-slate-100 dark:border-slate-800">
+                  {member.expertise.map((skill) => (
+                    <span
+                      key={skill}
+                      className="text-[11px] font-mono text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-900 px-2 py-0.5 rounded-sm"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Careers CTA */}
+      <section className="section-padding bg-[#f8fafc] dark:bg-[#0c1222]">
+        <div className="container-editorial flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="max-w-xl">
+            <h2 className="text-2xl sm:text-3xl font-semibold text-slate-950 dark:text-white tracking-tight mb-2">
+              Interested in joining our engineering studio?
+            </h2>
+            <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+              We hire thoughtful engineers, designers, and technical leads who care deeply about their craft.
+            </p>
+          </div>
+          <Link
+            href="/careers"
+            className="inline-flex items-center gap-2 px-6 py-3.5 bg-slate-950 dark:bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium rounded-md transition-colors shrink-0"
+          >
+            <span>View Open Positions</span>
+            <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
+    </main>
   );
 };
 

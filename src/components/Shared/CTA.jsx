@@ -1,22 +1,42 @@
-const CTA = ({ title, description, buttonText = "Get Started", buttonLink = "/contact" }) => {
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+const CTA = ({
+  title,
+  description,
+  buttonText = "Start a Conversation",
+  buttonLink = "/contact",
+}) => {
+  const isExternal =
+    buttonLink.startsWith("mailto:") || buttonLink.startsWith("http");
+
   return (
-    <div className="bg-linear-to-r from-cyan-900/30 to-blue-900/30 backdrop-blur-sm rounded-2xl p-8 md:p-12">
-      <div className="max-w-3xl mx-auto text-center">
-        <h3 className="text-2xl md:text-3xl font-bold text-white mb-4">
-          {title}
-        </h3>
-        <p className="text-gray-300 mb-8">
-          {description}
-        </p>
-        <a
-          href={buttonLink}
-          className="inline-flex items-center px-8 py-3 bg-cyan-600 text-white font-semibold rounded-lg hover:bg-cyan-700 transition-colors"
-        >
-          {buttonText}
-          <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </a>
+    <div className="bg-[#090e1a] text-white rounded-lg p-7 sm:p-9 lg:p-10 border border-slate-800">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div className="max-w-xl">
+          <h3 className="heading-sub text-white mb-2">{title}</h3>
+          <p className="body-copy text-slate-300">{description}</p>
+        </div>
+
+        <div className="shrink-0">
+          {isExternal ? (
+            <a
+              href={buttonLink}
+              className="inline-flex items-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-md transition-all duration-200 active:scale-[0.985] group"
+            >
+              <span>{buttonText}</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </a>
+          ) : (
+            <Link
+              href={buttonLink}
+              className="inline-flex items-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-500 text-white text-sm font-medium rounded-md transition-all duration-200 active:scale-[0.985] group"
+            >
+              <span>{buttonText}</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+            </Link>
+          )}
+        </div>
       </div>
     </div>
   );

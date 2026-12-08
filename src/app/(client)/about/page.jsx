@@ -1,111 +1,119 @@
-import { Target, Eye, Users, Heart } from "lucide-react";
+import { Target, Eye, Users, ShieldCheck } from "lucide-react";
 import AboutHero from "@/components/AboutHero";
 import Stats from "@/components/Stats";
 import Leadership from "@/components/Shared/Leadership";
+import WorkspaceShowcase from "@/components/WorkspaceShowcase";
+import GlobalServiceMap from "@/components/GlobalServiceMap";
 import CTA from "@/components/Shared/CTA";
 import SectionTitle from "@/components/SectionTitle";
+
+export const metadata = {
+  title: "About Us | QuisitiveTech",
+  description:
+    "Learn about QuisitiveTech's engineering philosophy, leadership team, studio environment, and commitment to client success.",
+};
 
 export default function AboutPage() {
   const values = [
     {
-      icon: <Target className="w-8 h-8" />,
-      title: "Innovation",
-      description: "Continuously exploring new technologies and approaches",
-      color: "text-primary-500",
-      bg: "bg-primary-50 dark:bg-primary-900/20",
+      icon: Target,
+      title: "Engineering Rigor",
+      description:
+        "We write clean, tested, maintainable software designed to outlast short-term trends.",
     },
     {
-      icon: <Eye className="w-8 h-8" />,
-      title: "Excellence",
-      description: "Committed to delivering the highest quality in every project",
-      color: "text-accent-cyan",
-      bg: "bg-cyan-50 dark:bg-cyan-900/20",
+      icon: Eye,
+      title: "Radical Transparency",
+      description:
+        "Clear estimates, open repositories, and direct access to the engineers building your product.",
     },
     {
-      icon: <Users className="w-8 h-8" />,
-      title: "Collaboration",
-      description: "Working closely with clients as partners",
-      color: "text-accent-purple",
-      bg: "bg-purple-50 dark:bg-purple-900/20",
+      icon: Users,
+      title: "True Partnership",
+      description:
+        "We align with your business outcomes and work alongside your internal stakeholders.",
     },
     {
-      icon: <Heart className="w-8 h-8" />,
-      title: "Passion",
-      description: "Driven by love for technology and problem-solving",
-      color: "text-accent-pink",
-      bg: "bg-pink-50 dark:bg-pink-900/20",
+      icon: ShieldCheck,
+      title: "Long-Term Reliability",
+      description:
+        "Security, observability, and operational stability are built in from day one.",
     },
   ];
 
   return (
-    <div>
+    <main className="bg-white dark:bg-[#090e1a] min-h-screen">
       <AboutHero />
-      
-      <div className="py-20">
-        <div className="w-11/12 mx-auto">
+
+      <section className="section-padding bg-[#f8fafc] dark:bg-[#0c1222] border-b border-slate-200/80 dark:border-slate-800/80">
+        <div className="container-editorial space-y-16">
           {/* Mission & Vision */}
-          <div className="grid lg:grid-cols-2 gap-12 mb-20">
-            <div className="bg-linear-to-br from-primary-50 to-white dark:from-primary-900/10 dark:to-secondary-900 rounded-2xl p-8">
-              <div className="w-12 h-12 rounded-lg bg-primary-100 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400 flex items-center justify-center mb-6">
-                <Target className="w-6 h-6" />
-              </div>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Our Mission</h2>
-              <p className="text-gray-600 dark:text-gray-300">
-                To empower businesses with innovative technology solutions that drive growth, 
-                enhance efficiency, and create sustainable competitive advantages in the digital age.
+          <div className="grid lg:grid-cols-2 gap-8">
+            <div className="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 rounded-lg p-8">
+              <p className="eyebrow mb-3">Our Mission</p>
+              <h2 className="text-2xl font-semibold text-slate-950 dark:text-white mb-4">
+                Deliver software that creates measurable operational advantage.
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                To empower organizations with resilient, thoughtfully architected technology solutions that accelerate growth, simplify complex operations, and stand the test of scale.
               </p>
             </div>
-            
-            <div className="bg-linear-to-br from-accent-cyan/10 to-white dark:from-cyan-900/10 dark:to-secondary-900 rounded-2xl p-8">
-              <div className="w-12 h-12 rounded-lg bg-cyan-100 dark:bg-cyan-900/30 text-accent-cyan flex items-center justify-center mb-6">
-                <Eye className="w-6 h-6" />
-              </div>
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Our Vision</h2>
-              <p className="text-gray-600 dark:text-gray-300">
-                To be the leading digital transformation partner for businesses worldwide, 
-                recognized for our technical excellence, innovation, and commitment to client success.
+
+            <div className="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 rounded-lg p-8">
+              <p className="eyebrow mb-3">Our Vision</p>
+              <h2 className="text-2xl font-semibold text-slate-950 dark:text-white mb-4">
+                Set the benchmark for dependable software engineering studios.
+              </h2>
+              <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                To be the long-term digital engineering partner of choice for global companies—recognized for technical depth, calm execution, and enduring client relationships.
               </p>
             </div>
           </div>
 
           <Stats />
 
-          {/* Values */}
-          <div className="mt-20">
-            <SectionTitle
-              title="Our Core Values"
-              subtitle="What Drives Us"
-              centered
-            />
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {values.map((value, index) => (
-                <div 
-                  key={index} 
-                  className={`${value.bg} rounded-xl p-6 text-center hover:transform hover:-translate-y-2 transition-all duration-300`}
-                >
-                  <div className={`inline-flex items-center justify-center w-14 h-14 rounded-full ${value.bg} ${value.color} mb-4`}>
-                    {value.icon}
+          {/* Core Values */}
+          <div>
+            <SectionTitle title="Our Core Principles" subtitle="How We Operate" />
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {values.map((value) => {
+                const Icon = value.icon;
+                return (
+                  <div
+                    key={value.title}
+                    className="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 rounded-lg p-6"
+                  >
+                    <div className="w-10 h-10 rounded-md bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-blue-400 flex items-center justify-center mb-5">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <h3 className="text-base font-semibold text-slate-950 dark:text-white mb-2">
+                      {value.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                      {value.description}
+                    </p>
                   </div>
-                  <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-3">{value.title}</h3>
-                  <p className="text-gray-600 dark:text-gray-400 text-sm">{value.description}</p>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
+      <GlobalServiceMap surface="white" />
+      <WorkspaceShowcase />
       <Leadership />
-      
-      <div className="py-20">
-        <div className="w-11/12 mx-auto">
+
+      <section className="section-padding bg-white dark:bg-[#090e1a]">
+        <div className="container-editorial">
           <CTA
-            title="Join Us in Transforming Businesses"
-            description="Let's work together to turn your vision into reality with cutting-edge technology solutions."
+            title="Looking for a dependable engineering partner?"
+            description="Let's discuss your technical roadmap and how QuisitiveTech can help bring your next platform to production."
             buttonText="Start a Project"
+            buttonLink="/contact"
           />
         </div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

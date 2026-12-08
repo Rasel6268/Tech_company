@@ -1,109 +1,124 @@
 "use client";
 import React from "react";
+import Link from "next/link";
 import { FaLinkedin, FaTwitter } from "react-icons/fa";
+import { ArrowRight } from "lucide-react";
+import {
+  Reveal,
+  StaggerGroup,
+  StaggerItem,
+  ImageReveal,
+} from "@/components/Motion/MotionPrimitives";
 
 const Leadership = () => {
   const leaders = [
     {
       name: "Alex Morgan",
-      position: "Chief Executive Officer",
-      image: "https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      bio: "20+ years driving digital transformation, cloud architecture, and enterprise software growth.",
+      position: "CEO",
+      image:
+        "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=800&q=85",
+      bio: "20+ years scaling enterprise platforms and cloud architecture.",
       linkedin: "https://linkedin.com",
       twitter: "https://twitter.com",
     },
     {
       name: "Sarah Chen",
-      position: "Chief Technology Officer",
-      image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      bio: "Former Distributed Systems Lead at Google. Specialist in AI agents and distributed databases.",
+      position: "CTO",
+      image:
+        "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=85",
+      bio: "Distributed systems architect specializing in cloud & AI.",
       linkedin: "https://linkedin.com",
       twitter: "https://twitter.com",
     },
     {
       name: "Michael Rodriguez",
       position: "VP of Engineering",
-      image: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      bio: "DevOps expert overseeing security compliance, CI/CD pipelines, and high-throughput backend APIs.",
+      image:
+        "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=800&q=85",
+      bio: "Leads engineering standards, DevOps, and API reliability.",
       linkedin: "https://linkedin.com",
       twitter: "https://twitter.com",
     },
     {
       name: "Priya Sharma",
-      position: "Head of Product & Design",
-      image: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-      bio: "UX strategist with 12+ years creating award-winning design systems and user-centered web apps.",
+      position: "Head of Design",
+      image:
+        "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=85",
+      bio: "12+ years crafting design systems and accessible web UX.",
       linkedin: "https://linkedin.com",
       twitter: "https://twitter.com",
     },
   ];
 
   return (
-    <section className="py-20 bg-gray-950 border-t border-gray-900">
-      <div className="w-11/12 max-w-7xl mx-auto px-4">
+    <section className="section-padding bg-white dark:bg-[#090e1a] border-b border-slate-200/80 dark:border-slate-800/80">
+      <div className="container-editorial">
         {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 bg-cyan-500/10 border border-cyan-500/20 rounded-full mb-4">
-            <span className="text-cyan-400 font-semibold tracking-wider text-xs uppercase">
-              Leadership Team
-            </span>
+        <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <p className="eyebrow mb-2">Our People</p>
+            <h2 className="heading-section text-slate-950 dark:text-white">
+              Led by senior practitioners.
+            </h2>
           </div>
-          
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
-            Meet the Visionaries Behind <span className="text-gradient">QuisitiveTech</span>
-          </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto text-base">
-            Engineers, designers, and strategists committed to engineering world-class digital products.
-          </p>
-        </div>
 
-        {/* Leaders Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {leaders.map((leader, index) => (
-            <div
-              key={index}
-              className="bg-gray-900/60 border border-gray-800 rounded-2xl overflow-hidden hover:border-cyan-500/40 transition-all duration-300 group hover:-translate-y-1 shadow-xl flex flex-col justify-between"
-            >
-              <div>
-                <div className="h-64 overflow-hidden relative bg-gray-950">
-                  <img
-                    src={leader.image}
-                    alt={leader.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent"></div>
-                </div>
-                
-                <div className="p-6">
-                  <h3 className="text-xl font-bold text-white mb-1">{leader.name}</h3>
-                  <p className="text-cyan-400 text-xs font-semibold uppercase tracking-wider mb-3">{leader.position}</p>
-                  <p className="text-gray-400 text-xs leading-relaxed mb-4">{leader.bio}</p>
+          <Link href="/team" className="link-editorial text-sm shrink-0 group">
+            <span>Meet the team</span>
+            <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+          </Link>
+        </Reveal>
+
+        {/* Staggered Portraits Grid */}
+        <StaggerGroup
+          stagger={0.09}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-7"
+        >
+          {leaders.map((leader, idx) => (
+            <StaggerItem key={leader.name} className="group flex flex-col">
+              <ImageReveal
+                src={leader.image}
+                alt={`${leader.name}, ${leader.position} at QuisitiveTech`}
+                className="aspect-[4/5] w-full rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 mb-4"
+                imgClassName="object-top transition-transform duration-700 ease-out group-hover:scale-[1.035]"
+                delay={idx * 0.06}
+              />
+
+              <div className="flex items-start justify-between gap-2 mb-0.5">
+                <h3 className="text-lg font-semibold text-slate-950 dark:text-white group-hover:text-blue-700 dark:group-hover:text-blue-400 transition-colors duration-200">
+                  {leader.name}
+                </h3>
+                <div className="flex items-center gap-2 pt-1 opacity-70 group-hover:opacity-100 transition-opacity duration-200">
+                  <a
+                    href={leader.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${leader.name} on LinkedIn`}
+                    className="text-slate-400 hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
+                  >
+                    <FaLinkedin className="w-3.5 h-3.5" />
+                  </a>
+                  <a
+                    href={leader.twitter}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${leader.name} on Twitter`}
+                    className="text-slate-400 hover:text-blue-700 dark:hover:text-blue-400 transition-colors"
+                  >
+                    <FaTwitter className="w-3.5 h-3.5" />
+                  </a>
                 </div>
               </div>
 
-              <div className="px-6 pb-6 pt-0 flex space-x-3">
-                <a
-                  href={leader.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 bg-gray-950 border border-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:text-cyan-400 hover:border-cyan-500/40 transition-all"
-                  aria-label={`${leader.name} LinkedIn`}
-                >
-                  <FaLinkedin className="w-4 h-4" />
-                </a>
-                <a
-                  href={leader.twitter}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 bg-gray-950 border border-gray-800 rounded-lg flex items-center justify-center text-gray-400 hover:text-cyan-400 hover:border-cyan-500/40 transition-all"
-                  aria-label={`${leader.name} Twitter`}
-                >
-                  <FaTwitter className="w-4 h-4" />
-                </a>
-              </div>
-            </div>
+              <p className="text-xs font-medium uppercase tracking-[0.08em] text-blue-700 dark:text-blue-400 mb-2">
+                {leader.position}
+              </p>
+
+              <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                {leader.bio}
+              </p>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerGroup>
       </div>
     </section>
   );

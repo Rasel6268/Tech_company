@@ -4,23 +4,39 @@ import TechStack from "@/components/Shared/TechStack";
 import CTA from "@/components/Shared/CTA";
 
 export const metadata = {
-  title: "Technologies & Tech Stack | QuisitiveTech",
-  description: "Discover QuisitiveTech's technology stack across React, Next.js, Node.js, Python AI, AWS, and Flutter.",
+  title: "Technologies & Stack | QuisitiveTech",
+  description:
+    "Discover QuisitiveTech's production technology stack across React, Next.js, Node.js, Python AI, AWS, and mobile engineering.",
 };
 
 export default function TechnologiesPage() {
   return (
-    <div className="bg-gray-950 min-h-screen text-white pt-24">
+    <main className="bg-white dark:bg-[#090e1a] min-h-screen pt-32 md:pt-36">
+      <div className="container-editorial pb-14 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div className="max-w-3xl">
+          <p className="eyebrow mb-4">Technologies</p>
+          <h1 className="heading-page text-slate-950 dark:text-white mb-5">
+            Battle-tested tools selected for maintainability and scale.
+          </h1>
+          <p className="body-lead text-slate-600 dark:text-slate-400">
+            We choose technologies with strong ecosystems, clear upgrade paths, and proven production performance.
+          </p>
+        </div>
+      </div>
+
       <WeWorkWith />
       <TechStack />
-      <div className="py-20 w-11/12 max-w-7xl mx-auto px-4">
-        <CTA
-          title="Looking for Specific Tech Expertise?"
-          description="We match your project with senior engineers specializing in React, Next.js, AI, and Cloud Architecture."
-          buttonText="Discuss Your Tech Requirements"
-          buttonLink="/contact"
-        />
-      </div>
-    </div>
+
+      <section className="section-padding bg-white dark:bg-[#090e1a]">
+        <div className="container-editorial">
+          <CTA
+            title="Need specialized engineering expertise?"
+            description="We match your roadmap with senior engineers experienced in your target stack and cloud environment."
+            buttonText="Discuss Your Requirements"
+            buttonLink="/contact"
+          />
+        </div>
+      </section>
+    </main>
   );
 }

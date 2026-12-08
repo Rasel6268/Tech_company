@@ -1,25 +1,27 @@
 "use client";
 
-import { useTheme } from '@/context/ThemeProvider';
-import { Moon, Sun } from 'lucide-react';
+import { useTheme } from "@/context/ThemeProvider";
+import { Moon, Sun } from "lucide-react";
 
-const ThemeToggle = ({scrolled}) => {
+const ThemeToggle = ({ overDark = false }) => {
   const { theme, toggleTheme } = useTheme();
- 
+
   return (
     <button
       onClick={toggleTheme}
-      className="relative p-2 rounded-lg bg-secondary-100 dark:bg-secondary-800 hover:bg-secondary-200 dark:hover:bg-secondary-700 transition-colors"
-      aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+      type="button"
+      className={`relative p-2 rounded-md border transition-colors duration-200 ${
+        overDark
+          ? "border-white/20 bg-white/10 text-white hover:bg-white/20 hover:border-white/35 backdrop-blur-sm"
+          : "border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 text-slate-700 dark:text-slate-200 hover:border-slate-300 dark:hover:border-slate-700 hover:text-blue-700 dark:hover:text-blue-400"
+      }`}
+      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
     >
-      <div className="relative w-5 h-5">
-        <Sun className={`w-5 h-5 text-amber-500 transition-all duration-300 ${
-          theme === 'dark' ? 'rotate-0 opacity-100' : 'rotate-90 opacity-0'
-        }`} />
-        <Moon className={`absolute top-0 left-0 w-5 h-5 transition-all duration-300 ${
-          theme === 'light' ? 'rotate-0 opacity-100' : '-rotate-90 opacity-0'
-        } ${scrolled ? "text-black" : "text-white"}`} />
-      </div>
+      {theme === "dark" ? (
+        <Sun className="w-4 h-4" />
+      ) : (
+        <Moon className="w-4 h-4" />
+      )}
     </button>
   );
 };

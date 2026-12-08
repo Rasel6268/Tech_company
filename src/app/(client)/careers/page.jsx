@@ -1,10 +1,12 @@
 import React from "react";
 import CTA from "@/components/Shared/CTA";
-import { Briefcase, Zap, Globe, Heart, ShieldCheck, ArrowRight } from "lucide-react";
+import CultureGallery from "@/components/CultureGallery";
+import { Globe, Code2, Heart, ShieldCheck, ArrowRight } from "lucide-react";
 
 export const metadata = {
-  title: "Careers & Team Openings | QuisitiveTech",
-  description: "Join QuisitiveTech's global engineering team. Explore open roles in full-stack engineering, AI development, and UI/UX design.",
+  title: "Careers | QuisitiveTech",
+  description:
+    "Join QuisitiveTech's engineering team. Explore open roles in full-stack development, AI engineering, DevOps, and product design.",
 };
 
 export default function CareersPage() {
@@ -17,7 +19,7 @@ export default function CareersPage() {
     },
     {
       title: "AI & Machine Learning Solutions Engineer",
-      department: "AI Research",
+      department: "AI Engineering",
       location: "Remote",
       type: "Full-Time",
     },
@@ -35,75 +37,120 @@ export default function CareersPage() {
     },
   ];
 
+  const benefits = [
+    {
+      icon: Globe,
+      title: "Flexible Hybrid & Remote",
+      desc: "Work from our San Francisco studio or remotely with async-friendly engineering schedules.",
+    },
+    {
+      icon: Code2,
+      title: "High-Craft Engineering",
+      desc: "Work directly on modern React, Next.js, distributed cloud, and applied AI systems.",
+    },
+    {
+      icon: Heart,
+      title: "Health & Learning Stipend",
+      desc: "Comprehensive health benefits plus an annual budget for conferences, books, and courses.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "Transparent Compensation",
+      desc: "Competitive market salaries, clear progression ladders, and performance incentives.",
+    },
+  ];
+
   return (
-    <div className="bg-gray-950 min-h-screen text-white pt-24 pb-20">
-      <div className="w-11/12 max-w-7xl mx-auto px-4">
-        {/* Banner */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 bg-cyan-500/10 border border-cyan-500/20 rounded-full mb-4">
-            <Briefcase className="w-4 h-4 text-cyan-400" />
-            <span className="text-cyan-400 font-semibold tracking-wider text-xs uppercase">
-              Join QuisitiveTech
-            </span>
-          </div>
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-6">
-            Build the Future of <span className="text-gradient">Software Engineering</span>
+    <main className="bg-white dark:bg-[#090e1a] min-h-screen pt-32 md:pt-36">
+      <div className="container-editorial pb-14 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div className="max-w-3xl">
+          <p className="eyebrow mb-4">Careers at QuisitiveTech</p>
+          <h1 className="heading-page text-slate-950 dark:text-white mb-5">
+            Build meaningful software with people who value craft.
           </h1>
-          <p className="text-gray-400 text-base sm:text-lg">
-            We are looking for passionate developers, architects, and designers driven by technical craftsmanship.
+          <p className="body-lead text-slate-600 dark:text-slate-400">
+            We are always looking for thoughtful engineers, architects, and product designers who take pride in shipping dependable work.
           </p>
         </div>
-
-        {/* Perks Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
-          {[
-            { icon: <Globe className="w-6 h-6 text-cyan-400" />, title: "100% Remote First", desc: "Work from anywhere with flexible global schedules." },
-            { icon: <Zap className="w-6 h-6 text-yellow-400" />, title: "Cutting-Edge Tech", desc: "Build with React 19, Next.js, LLMs, and Kubernetes." },
-            { icon: <Heart className="w-6 h-6 text-pink-400" />, title: "Health & Wellness", desc: "Comprehensive health coverage and learning stipend." },
-            { icon: <ShieldCheck className="w-6 h-6 text-emerald-400" />, title: "Competitive Pay", desc: "Top 10% market salaries and equity opportunities." },
-          ].map((perk, idx) => (
-            <div key={idx} className="bg-gray-900/60 border border-gray-800 rounded-2xl p-6 backdrop-blur-md">
-              <div className="mb-4">{perk.icon}</div>
-              <h3 className="text-lg font-bold text-white mb-2">{perk.title}</h3>
-              <p className="text-gray-400 text-xs leading-relaxed">{perk.desc}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Open Positions List */}
-        <div className="space-y-4 mb-20">
-          <h2 className="text-2xl font-bold text-white mb-6">Open Engineering Positions</h2>
-          {openRoles.map((role, idx) => (
-            <div key={idx} className="bg-gray-900/60 border border-gray-800 rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-cyan-500/40 transition-all">
-              <div>
-                <h3 className="text-lg font-bold text-white mb-1">{role.title}</h3>
-                <div className="flex flex-wrap gap-2 text-xs text-gray-400">
-                  <span className="text-cyan-400 font-semibold">{role.department}</span>
-                  <span>•</span>
-                  <span>{role.location}</span>
-                  <span>•</span>
-                  <span>{role.type}</span>
-                </div>
-              </div>
-
-              <a
-                href="mailto:careers@quisitivetech.com"
-                className="px-5 py-2.5 bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500 hover:text-white font-semibold text-xs rounded-xl transition-all flex items-center justify-center space-x-2 shrink-0"
-              >
-                <span>Apply Now</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-          ))}
-        </div>
-
-        <CTA
-          title="Don't See Your Exact Role?"
-          description="Send your resume and GitHub profile to careers@quisitivetech.com — we're always seeking extraordinary talent."
-          buttonText="Send Open Application"
-          buttonLink="mailto:careers@quisitivetech.com"
-        />
       </div>
-    </div>
+
+      {/* Benefits */}
+      <section className="section-padding bg-[#f8fafc] dark:bg-[#0c1222] border-b border-slate-200/80 dark:border-slate-800/80">
+        <div className="container-editorial">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+            {benefits.map((perk) => {
+              const Icon = perk.icon;
+              return (
+                <div
+                  key={perk.title}
+                  className="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 rounded-lg p-6"
+                >
+                  <div className="w-9 h-9 rounded-md bg-slate-100 dark:bg-slate-800 text-blue-700 dark:text-blue-400 flex items-center justify-center mb-4">
+                    <Icon className="w-4 h-4" />
+                  </div>
+                  <h3 className="text-base font-semibold text-slate-950 dark:text-white mb-2">
+                    {perk.title}
+                  </h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    {perk.desc}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Open Positions */}
+          <div>
+            <h2 className="text-2xl font-semibold text-slate-950 dark:text-white mb-6">
+              Open Positions
+            </h2>
+            <div className="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 rounded-lg divide-y divide-slate-200/80 dark:divide-slate-800">
+              {openRoles.map((role) => (
+                <div
+                  key={role.title}
+                  className="p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                >
+                  <div>
+                    <h3 className="text-base font-semibold text-slate-950 dark:text-white mb-1">
+                      {role.title}
+                    </h3>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                      <span className="font-mono text-blue-700 dark:text-blue-400">
+                        {role.department}
+                      </span>
+                      <span>·</span>
+                      <span>{role.location}</span>
+                      <span>·</span>
+                      <span>{role.type}</span>
+                    </div>
+                  </div>
+
+                  <a
+                    href="mailto:careers@quisitivetech.com"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 bg-slate-950 dark:bg-blue-600 hover:bg-blue-700 text-white text-xs font-medium rounded-md transition-colors shrink-0"
+                  >
+                    <span>Apply Now</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <CultureGallery />
+
+      <section className="section-padding bg-white dark:bg-[#090e1a]">
+        <div className="container-editorial">
+          <CTA
+            title="Don't see your exact role?"
+            description="Send your resume and GitHub or portfolio link to careers@quisitivetech.com—we review every application personally."
+            buttonText="Send Open Application"
+            buttonLink="mailto:careers@quisitivetech.com"
+          />
+        </div>
+      </section>
+    </main>
   );
 }

@@ -1,74 +1,77 @@
 const TechStack = () => {
   const technologies = {
-    "Frontend": [
-      { name: "React", icon: "⚛️", level: "Expert" },
-      { name: "Next.js", icon: "▲", level: "Expert" },
-      { name: "Vue.js", icon: "🟢", level: "Advanced" },
-      { name: "TypeScript", icon: "TS", level: "Expert" },
+    Frontend: [
+      { name: "React", level: "Core" },
+      { name: "Next.js", level: "Core" },
+      { name: "TypeScript", level: "Core" },
+      { name: "Vue.js", level: "Production" },
     ],
-    "Backend": [
-      { name: "Node.js", icon: "⬢", level: "Expert" },
-      { name: "Python", icon: "🐍", level: "Expert" },
-      { name: "Java", icon: "☕", level: "Advanced" },
-      { name: "Go", icon: "🐹", level: "Intermediate" },
+    Backend: [
+      { name: "Node.js", level: "Core" },
+      { name: "Python", level: "Core" },
+      { name: "Go", level: "Production" },
+      { name: "Java / Spring", level: "Production" },
     ],
-    "Databases": [
-      { name: "MongoDB", icon: "🍃", level: "Expert" },
-      { name: "PostgreSQL", icon: "🐘", level: "Expert" },
-      { name: "Redis", icon: "🗝️", level: "Advanced" },
-      { name: "MySQL", icon: "🐬", level: "Advanced" },
+    Databases: [
+      { name: "PostgreSQL", level: "Core" },
+      { name: "Redis", level: "Core" },
+      { name: "MongoDB", level: "Production" },
+      { name: "MySQL", level: "Production" },
     ],
     "Cloud & DevOps": [
-      { name: "AWS", icon: "☁️", level: "Expert" },
-      { name: "Docker", icon: "🐳", level: "Expert" },
-      { name: "Kubernetes", icon: "⚓", level: "Advanced" },
-      { name: "Terraform", icon: "🏗️", level: "Intermediate" },
+      { name: "AWS", level: "Core" },
+      { name: "Docker", level: "Core" },
+      { name: "Kubernetes", level: "Core" },
+      { name: "Terraform", level: "Production" },
     ],
-    "AI/ML": [
-      { name: "TensorFlow", icon: "🧠", level: "Advanced" },
-      { name: "PyTorch", icon: "🔥", level: "Advanced" },
-      { name: "OpenAI", icon: "🤖", level: "Intermediate" },
-      { name: "Computer Vision", icon: "👁️", level: "Advanced" },
+    "AI & Data": [
+      { name: "LLM & RAG", level: "Core" },
+      { name: "PyTorch", level: "Production" },
+      { name: "TensorFlow", level: "Production" },
+      { name: "Vector Search", level: "Core" },
     ],
-    "Mobile": [
-      { name: "React Native", icon: "📱", level: "Expert" },
-      { name: "Flutter", icon: "🎯", level: "Advanced" },
-      { name: "Swift", icon: "🕊️", level: "Intermediate" },
-      { name: "Kotlin", icon: "🟣", level: "Intermediate" },
+    Mobile: [
+      { name: "React Native", level: "Core" },
+      { name: "Flutter", level: "Production" },
+      { name: "Swift (iOS)", level: "Production" },
+      { name: "Kotlin (Android)", level: "Production" },
     ],
   };
 
   return (
-    <section className="py-20 bg-gray-900">
-      <div className="w-11/12 mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Technology Stack</h2>
-          <p className="text-gray-400 max-w-2xl mx-auto">
-            Cutting-edge technologies powering our solutions
-          </p>
+    <section className="section-padding bg-white dark:bg-[#090e1a] border-b border-slate-200/80 dark:border-slate-800/80">
+      <div className="container-editorial">
+        <div className="max-w-2xl mb-12">
+          <p className="eyebrow mb-3">Proficiency Matrix</p>
+          <h2 className="text-3xl sm:text-4xl font-semibold text-slate-950 dark:text-white tracking-[-0.025em] leading-[1.15]">
+            Depth across the full production stack.
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {Object.entries(technologies).map(([category, techs]) => (
-            <div key={category} className="bg-gray-800/50 backdrop-blur-sm rounded-xl p-6">
-              <h3 className="text-xl font-bold text-cyan-400 mb-6">{category}</h3>
-              <div className="space-y-4">
+            <div
+              key={category}
+              className="bg-[#f8fafc] dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 rounded-lg p-6"
+            >
+              <h3 className="text-sm font-semibold uppercase tracking-[0.1em] text-blue-700 dark:text-blue-400 mb-5">
+                {category}
+              </h3>
+              <ul className="divide-y divide-slate-200/80 dark:divide-slate-800">
                 {techs.map((tech) => (
-                  <div key={tech.name} className="flex items-center justify-between bg-gray-900/50 p-3 rounded-lg">
-                    <div className="flex items-center">
-                      <span className="text-2xl mr-3">{tech.icon}</span>
-                      <span className="text-white font-medium">{tech.name}</span>
-                    </div>
-                    <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                      tech.level === 'Expert' ? 'bg-green-900/30 text-green-400' :
-                      tech.level === 'Advanced' ? 'bg-blue-900/30 text-blue-400' :
-                      'bg-yellow-900/30 text-yellow-400'
-                    }`}>
+                  <li
+                    key={tech.name}
+                    className="py-3 first:pt-0 last:pb-0 flex items-center justify-between text-sm"
+                  >
+                    <span className="font-medium text-slate-900 dark:text-slate-100">
+                      {tech.name}
+                    </span>
+                    <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                       {tech.level}
                     </span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>

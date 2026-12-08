@@ -1,32 +1,30 @@
 "use client";
 import React from "react";
+import { Reveal, ImageReveal } from "@/components/Motion/MotionPrimitives";
 
 const AboutHero = () => {
   return (
-    <section className="relative min-h-[60vh] py-28 flex items-center overflow-hidden bg-gray-950">
-      <div
-        className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-25"
-        style={{
-          backgroundImage: "url(https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80)",
-        }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-gray-950 via-gray-950/80 to-gray-950"></div>
-      </div>
-
-      <div className="relative z-10 w-11/12 max-w-7xl mx-auto px-4 text-center sm:text-left">
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 bg-cyan-500/10 border border-cyan-500/20 rounded-full mb-4">
-            <span className="text-cyan-400 font-semibold tracking-wider text-xs uppercase">
-              About QuisitiveTech
-            </span>
+    <section className="bg-white dark:bg-[#090e1a] pt-32 md:pt-36 pb-16 md:pb-24 border-b border-slate-200/80 dark:border-slate-800/80">
+      <div className="container-editorial">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end">
+          <Reveal className="lg:col-span-7">
+            <p className="eyebrow mb-4">About QuisitiveTech</p>
+            <h1 className="heading-page text-slate-950 dark:text-white mb-6">
+              Engineering teams committed to clarity, craftsmanship, and longevity.
+            </h1>
+            <p className="body-lead text-slate-600 dark:text-slate-400 max-w-2xl">
+              We are a multidisciplinary group of software engineers, cloud architects, and product designers helping companies build dependable digital platforms.
+            </p>
+          </Reveal>
+          <div className="lg:col-span-5">
+            <ImageReveal
+              src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1400&q=85"
+              alt="QuisitiveTech leadership and engineering strategy session"
+              className="aspect-[16/10] w-full rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800"
+              imgClassName="object-center"
+              priority
+            />
           </div>
-
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-6 leading-tight">
-            Engineering the Future of <span className="text-gradient">Digital Intelligence</span>
-          </h1>
-          <p className="text-lg sm:text-xl text-gray-300 leading-relaxed">
-            We are a team of senior engineers, cloud architects, and UX strategists dedicated to turning complex business ideas into high-impact software products.
-          </p>
         </div>
       </div>
     </section>

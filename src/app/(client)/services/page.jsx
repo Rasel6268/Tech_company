@@ -1,43 +1,44 @@
 import React from "react";
 import ServicesGrid from "@/components/ServicesGrid";
-import ProjectEstimator from "@/components/ProjectEstimator";
+import GlobalServiceMap from "@/components/GlobalServiceMap";
+import DeveloperWorkShowcase from "@/components/DeveloperWorkShowcase";
 import CTA from "@/components/Shared/CTA";
 
 export const metadata = {
   title: "Engineering Services | QuisitiveTech",
-  description: "Explore QuisitiveTech's software engineering services: custom web apps, mobile solutions, AI integration, and cloud DevOps.",
+  description:
+    "Explore QuisitiveTech's software engineering services: custom web apps, mobile solutions, AI integration, and cloud DevOps.",
 };
 
 export default function ServicesPage() {
   return (
-    <div className="bg-gray-950 min-h-screen text-white pt-24">
-      {/* Header Banner */}
-      <div className="w-11/12 max-w-7xl mx-auto px-4 text-center py-16">
-        <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 bg-cyan-500/10 border border-cyan-500/20 rounded-full mb-4">
-          <span className="text-cyan-400 font-semibold tracking-wider text-xs uppercase">
-            Services & Expertise
-          </span>
+    <main className="bg-white dark:bg-[#090e1a] min-h-screen pt-32 md:pt-36">
+      <div className="container-editorial pb-14 border-b border-slate-200/80 dark:border-slate-800/80">
+        <div className="max-w-3xl">
+          <p className="eyebrow mb-4">Services &amp; Capabilities</p>
+          <h1 className="heading-page text-slate-950 dark:text-white mb-5">
+            Full-cycle software engineering for modern organizations.
+          </h1>
+          <p className="body-lead text-slate-600 dark:text-slate-400">
+            From technical architecture consulting to full-stack product delivery, QuisitiveTech provides senior engineering capacity tailored to your roadmap.
+          </p>
         </div>
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-6">
-          Full-Cycle Digital <span className="text-gradient">Engineering Services</span>
-        </h1>
-        <p className="text-gray-400 max-w-3xl mx-auto text-base sm:text-lg leading-relaxed">
-          From strategic architecture consulting to agile full-stack development, QuisitiveTech delivers high-velocity solutions for scaling startups and enterprises.
-        </p>
       </div>
 
       <ServicesGrid />
+      <GlobalServiceMap surface="muted" />
+      <DeveloperWorkShowcase />
 
-      <ProjectEstimator />
-
-      <div className="py-20 w-11/12 max-w-7xl mx-auto px-4">
-        <CTA
-          title="Ready to Build Your Custom Software Solution?"
-          description="Schedule a 1-on-1 strategy call with our lead solutions architect to discuss technical requirements."
-          buttonText="Schedule Technical Call"
-          buttonLink="/contact"
-        />
-      </div>
-    </div>
+      <section className="section-padding bg-white dark:bg-[#090e1a]">
+        <div className="container-editorial">
+          <CTA
+            title="Ready to scope your next software initiative?"
+            description="Schedule a technical consultation with our solutions architects to review requirements, architecture, and delivery timelines."
+            buttonText="Schedule Technical Call"
+            buttonLink="/contact"
+          />
+        </div>
+      </section>
+    </main>
   );
 }
